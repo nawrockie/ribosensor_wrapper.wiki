@@ -118,6 +118,7 @@ stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
 
+### Making a release when no dependencies have changed
 For example, here's the git flow for a ribosensor_wrapper release, depending on
 ribotyper-v1, 16S_sensor and epn-options. Suppose ribosensor is currently at 0.44, ribotyper-v1 is currently at 0.33, 16S_sensor is currently at 0.22 and epn-options is currently at 0.11. Suppose we decide this release will be ribosensor
 0.5, and it does not depend on any new features in ribotyper-v1, 16S_sensor, or epn-options, so we can use the last stable releases of ribotyper-v1, 16S_sensor, and epn-options as they is (these will be the head of the master ribotyper-v1, 16S_sensor and epn-options git repos, which are what you should be using unless you made changes in those repos). To proceed we first go over ribotyper-v1 and just make a tag: 
@@ -168,6 +169,7 @@ When you're finished merge the ribosensor_wrapper release branch as follows:
    $ git branch -d release-0.5
    $ git push origin --delete release-0.5
 ```
+### Making a release when one or more dependencies have changed
 Alternatively, what if our new release depends on some new features in ribotyper, 16S_sensor and epn-options. In this case, we need to make new releases of each ribotyper (v0.34), 16S_sensor (v0.23) and epn-options (v0.12). ribotyper itself depends on epn-options, so we make the release for epn-options first, if necessary.
 
 ```bash
