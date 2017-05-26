@@ -170,7 +170,7 @@ When you're finished merge the ribosensor_wrapper release branch as follows:
    $ git push origin --delete release-0.5
 ```
 ### Making a release when one or more dependencies have changed
-Alternatively, what if our new release depends on some new features in ribotyper, 16S_sensor and epn-options. In this case, we need to make new releases of each ribotyper (v0.34), 16S_sensor (v0.23) and epn-options (v0.12). ribotyper itself depends on epn-options, so we make the release for epn-options first, if necessary.
+Alternatively, what if our new release depends on some new features in ribotyper, 16S_sensor and epn-options. In this case, we need to make new releases of each ribotyper (v0.34), 16S_sensor (v0.23) and epn-options (v0.12). ribotyper itself depends on epn-options, so we make the release for epn-options first.
 
 ```bash
    $ cd epn-options
