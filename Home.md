@@ -148,9 +148,9 @@ then go over and make a new release from ribosensor's `develop` branch:
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.5 develop
      # change version numbers to 0.5; also dates, copyrights
-     # version and date in ribotyper.pl, version and date in 00README.txt
+     # version and date in ribosensor-wrapper.pl, version and date in 00README.txt
      # Go through entire 00README.txt: rerun sample runs, update output files
-     # that are concatenated in the 00README.txt
+     # that are included in the 00README.txt
    $ git commit -a -m "Version number bumped to 0.5"
      # do and commit any other work needed to test/stabilize ribosensor release.
 ```
@@ -168,33 +168,92 @@ When you're finished merge the ribotyper release branch as follows:
    $ git branch -d release-0.5
    $ git push origin --delete release-0.5
 ```
-
-HERE HERE HERE, changes needed in all 3 dependencies.
-Alternatively, what if our new release depends on some new features in epn-options. In this case, we need to make a new epn-options 0.03 release:
+Alternatively, what if our new release depends on some new features in ribotyper, 16S_sensor and epn-options. In this case, we need to make new releases of each ribotyper (v0.34), 16S_sensor (v0.23) and epn-options (v0.12). ribotyper itself depends on epn-options, so we make the release for epn-options first, if necessary.
 
 ```bash
    $ cd epn-options
    $ git checkout develop # only necessary if you're not already on develop
-   $ git checkout -b release-0.03 develop
-     # change version number to 0.04 at one place at top of each README and 
+   $ git checkout -b release-0.12 develop
+     # change version number to 0.12 at one place at top of each README and 
      # epn-options.pm. Update date in README.
-   $ git commit -a -m "Version number bumped to 0.03"
+   $ git commit -a -m "Version number bumped to 0.12"
      # do and commit any other work needed to test/stabilize epn-options release
 ```
-then go over and make the ribotyper release as explained above in the example that bundled stable epn-options 0.02.
+then go over and make the ribotyper 0.34 release:
 
-When the release is ready we need to merge the epn-options release branch:
+```bash
+   $ cd ribotyper-v1
+   $ git checkout develop # only necessary if you're not already on develop
+   $ git checkout -b release-0.34 develop
+     # change version numbers to 0.34; also dates, copyrights
+     # version and date in ribotyper.pl, version and date in 00README.txt
+     # Go through entire 00README.txt: rerun sample runs, update output
+     # update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file
+   $ git commit -a -m "Version number bumped to 0.34"
+     # do and commit any other work needed to test/stabilize ribotyper release
+```
+Now, do the same for the 16S_sensor 0.23 release:
+```
+   $ cd 16S_sensor
+   $ git checkout develop # only necessary if you're not already on develop
+   $ git checkout -b release-0.23 develop
+     # change version number to 0.23 at two places in the README (search for 'version'
+     # and for 'Final output saved') and at the top of 16S_sensor_script
+   $ git commit -a -m "Version number bumped to 0.23"
+     # do and commit any other work needed to test/stabilize the release.
+```
+Next, go over and make the ribosensor_wrapper release as explained above in the example that bundled the stable ribotyper 0.33, 16S_sensor 0.22, and epn-options 0.11:
+```
+   $ cd ribosensor-wrapper
+   $ git checkout develop # only necessary if you're not already on develop
+   $ git checkout -b release-0.5 develop
+     # change version numbers to 0.5; also dates, copyrights
+     # version and date in ribosensor-wrapper.pl, version and date in 00README.txt
+     # Go through entire 00README.txt: rerun sample runs, update output files
+     # that are included in the 00README.txt
+   $ git commit -a -m "Version number bumped to 0.5"
+     # do and commit any other work needed to test/stabilize ribosensor release.
+```
+When all 4 releases are ready we need to merge the release branches, one by one, effectively creating the releases on the master branches, and create tags for the releases. 
  
+First, for epn-options, and remember we need to tag it for *both* the ribotyper-0.34 and ribosensor_wrapper-0.5 releases:
 ```bash 
    $ cd epn-options
    $ git checkout master
-   $ git merge --no-ff -m "Merges release-0.03 branch into master" release-0.03
-   $ git tag -a -m "Tags epn-options 0.03 release"
-   $ git push origin 0.03
-   $ git tag -a -m "Tags epn-options 0.03 for ribotyper-0.1 release" ribotyper-0.1  # This records that ribotyper-0.1 depends on epn-options 0.03
-   $ git push origin ribotyper-0.1
+   $ git merge --no-ff -m "Merges release-0.12 branch into master" release-0.12
+   $ git tag -a -m "Tags epn-options 0.12 release" 0.12
+   $ git push origin 0.12
+   $ git tag -a -m "Tags epn-options 0.12 for ribotyper-0.34 release" ribotyper-0.34  # This records that ribotyper-0.34 depends on epn-options 0.12
+   $ git push origin ribotyper-0.34
+   $ git tag -a -m "Tags epn-options 0.12 for ribosensor_wrapper-0.5 release" ribosensor_wrapper-0.5  # This records that ribosensor_wrapper-0.5 depends on epn-options 0.12
+   $ git push origin ribosensor_wrapper-0.5
    $ git push
 ```
+Next, ribotyper-v1:
+```
+   $ cd ribotyper-v1
+   $ git checkout master
+   $ git merge --no-ff -m "Merges release-0.34 branch into master" release-0.34
+   $ git tag -a -m "Tags ribotyper-v1 0.34 release" 0.34
+   $ git push origin 0.34
+   $ git tag -a -m "Tags ribotyper-v1 0.34 for ribosensor_wrapper-0.5 release" ribosensor_wrapper-0.5  # This records that ribosensor_wrapper-0.5 depends on ribotyper-v1 0.34
+   $ git push origin ribosensor_wrapper-0.5
+   $ git push
+```
+And the same thing for 16S_sensor:
+```
+   $ cd 16S_sensor
+   $ git checkout master
+   $ git merge --no-ff -m "Merges release-0.23 branch into master" release-0.23
+   $ git tag -a -m "Tags 16S_sensor 0.23 release" 0.23
+   $ git push origin 0.23
+   $ git tag -a -m "Tags 16S_sensor 0.23 for ribosensor_wrapper-0.5 release" ribosensor_wrapper-0.5  # This records that ribosensor_wrapper-0.5 depends on 16S_sensor 0.23
+   $ git push origin ribosensor_wrapper-0.5
+   $ git push
+```
+HERE HERE HERE
+-figure out if we need to merge to develop (see inferanl and hmmer)
+- add text about only tagging/making new releases only for packages that chagned.
 
 and finally, we do the same pattern on ribotyper itself (see above 'When you're finished merge the ribotyper release branch as follows')
 
