@@ -154,7 +154,7 @@ then go over and make a new release from ribosensor's `develop` branch:
    $ git commit -a -m "Version number bumped to 0.5"
      # do and commit any other work needed to test/stabilize ribosensor release.
 ```
-When you're finished merge the ribotyper release branch as follows:
+When you're finished merge the ribosensor-wrapper release branch as follows:
 
 ```bash 
    $ git checkout master
@@ -227,7 +227,12 @@ First, for epn-options, and remember we need to tag it for *both* the ribotyper-
    $ git push origin ribotyper-0.34
    $ git tag -a -m "Tags epn-options 0.12 for ribosensor_wrapper-0.5 release" ribosensor_wrapper-0.5  # This records that ribosensor_wrapper-0.5 depends on epn-options 0.12
    $ git push origin ribosensor_wrapper-0.5
+     # Now merge release branch back to develop...
+   $ git checkout develop
+   $ git merge --no-ff -m "Merges release-0.12 branch into develop" release-0.12
    $ git push
+   $ git branch -d release-0.12
+   $ git push origin --delete release-0.12
 ```
 Next, ribotyper-v1:
 ```
@@ -238,26 +243,16 @@ Next, ribotyper-v1:
    $ git push origin 0.34
    $ git tag -a -m "Tags ribotyper-v1 0.34 for ribosensor_wrapper-0.5 release" ribosensor_wrapper-0.5  # This records that ribosensor_wrapper-0.5 depends on ribotyper-v1 0.34
    $ git push origin ribosensor_wrapper-0.5
+       # Now merge release branch back to develop...
+   $ git checkout develop
+   $ git merge --no-ff -m "Merges release-0.34 branch into develop" release-0.34
    $ git push
+   $ git branch -d release-0.34
+   $ git push origin --delete release-0.34
 ```
-And the same thing for 16S_sensor:
-```
-   $ cd 16S_sensor
-   $ git checkout master
-   $ git merge --no-ff -m "Merges release-0.23 branch into master" release-0.23
-   $ git tag -a -m "Tags 16S_sensor 0.23 release" 0.23
-   $ git push origin 0.23
-   $ git tag -a -m "Tags 16S_sensor 0.23 for ribosensor_wrapper-0.5 release" ribosensor_wrapper-0.5  # This records that ribosensor_wrapper-0.5 depends on 16S_sensor 0.23
-   $ git push origin ribosensor_wrapper-0.5
-   $ git push
-```
-HERE HERE HERE
--figure out if we need to merge to develop (see inferanl and hmmer)
-- add text about only tagging/making new releases only for packages that chagned.
+And then the same pattern that we did for ribotyper-v1 above for 16S_sensor and finally for ribosensor-wrapper.
 
-and finally, we do the same pattern on ribotyper itself (see above 'When you're finished merge the ribotyper release branch as follows')
-
-Dependencies always have a tag for their own release (epn-options 0.02), and may have additional tags for packages that depend on them (ribotyper 0.1 bundles epn-options 0.02? Then there's a ribotyper-0.1 tag pointing to that epn-options commit object).
+Dependencies always have a tag for their own release (epn-options 0.11), and may have additional tags for packages that depend on them (ribosensor_wrapper 0.5 bundles epn-options 0.11, ribotyper-0.33 and 16S_sensor 0.22? Then there's a ribsensor_wrapper-0.5 tag pointing to those epn-options, ribotyper and 16S_sensor commit objects).
 ________________________________________________________________
 ## **Fixing bugs: "hotfix" branches**
 
@@ -270,12 +265,12 @@ A hotfix branch comes off `master`, but otherwise is much like a
 release branch.
 
 ```bash 
-   $ cd ribotyper-v1
+   $ cd ribosensor_wrapper
    $ git checkout -b hotfix-0.04 master                 
-     # change version numbers to 0.04; also dates, copyrights
-     # version and date in ribotyper.pl, version and date in 00README.txt
-     # Go through entire 00README.txt: rerun sample runs, update output
-     # update testfiles/test.ribotyper.long.out file
+     # change version numbers to 0.5; also dates, copyrights
+     # version and date in ribosensor-wrapper.pl, version and date in 00README.txt
+     # Go through entire 00README.txt: rerun sample runs, update output files
+     # that are included in the 00README.txt
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
@@ -294,20 +289,27 @@ finishing procedure is just like a release:
     $ git branch -d hotfix-0.04
 ```
 
-And make a tag in epn-options:
+And make tags in ribotyper-v1, 16S_sensor, and epn-options. (Note: we only need to make one tag for epn-options because we are only creating a new release for ribosensor_wrapper, not for ribotyper-v1 too. If we did have to make changes in ribotyper-v1 for this hotfix, we would need to make a new release for ribotyper-v1 also, and then we'd have to tag epn-options twice, once for the new version of ribosensor_wrapper and once for the new version of ribotyper-v1.)
 
 ```bash
+   $ cd ribotyper-v1
+   $ git checkout master
+   $ git tag -a -m "Tags ribotyper-0.03 for ribosensor_wrapper-0.04 release" ribosensor_wrapper-0.04
+   $ git push origin ribosensor_wrapper-0.04
+   $ cd 16S_sensor
+   $ git checkout master
+   $ git tag -a -m "Tags 16S_sensor-0.06 for ribosensor_wrapper-0.04 release" ribosensor_wrapper-0.04
+   $ git push origin ribosensor_wrapper-0.04
    $ cd epn-options
    $ git checkout master
-   $ git tag -a -m "Tags epn-options-0.02 for ribotyper-0.04 release" ribotyper-0.04
-   $ git push origin ribotyper-0.04
+   $ git tag -a -m "Tags epn-options-0.02 for ribosensor_wrapper-0.04 release" ribosensor_wrapper-0.04
+   $ git push origin ribosensor_wrapper-0.04
 ```
-
 ________________________________________________________________
 ________________________________________________________________
 ## **Summary of main principles**
 
-There are two long-lived Bio-Easel branches: `origin/master`, and `origin/develop`. All other branches
+There are two long-lived ribosensor_wrapper branches: `origin/master`, and `origin/develop`. All other branches
 have limited lifetimes.
 
 `master` is stable.  Every commit object on `master` is a tagged
@@ -315,8 +317,8 @@ release, and vice versa.
 
 `develop` is for ongoing development destined to be in the next
 release. `develop` should be in a _close-to-release_ state. Another
-package (e.g. ribotyper) may need to create a release of a downstream
-dependency (e.g. epn-options) at short notice. Therefore, commit objects on
+package may need to create a release of a downstream
+dependency at short notice. Therefore, commit objects on
 `develop` are either small features in a single commit, or a merge of
 a finished feature branch.
 
