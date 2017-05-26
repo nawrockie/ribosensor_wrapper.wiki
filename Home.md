@@ -252,6 +252,8 @@ Next, ribotyper-v1:
 ```
 And then the same pattern that we did for ribotyper-v1 above for 16S_sensor and finally for ribosensor_wrapper.
 
+There are other possible scenarios than the two listed above. For example, you could have made changes to only 1 dependency (e.g. 16S_sensor) instead of all 3. You only need to make new releases of the dependencies which you've made changes to.
+
 Dependencies always have a tag for their own release (epn-options 0.11), and may have additional tags for packages that depend on them (ribosensor_wrapper 0.5 bundles epn-options 0.11, ribotyper-0.33 and 16S_sensor 0.22? Then there's a ribsensor_wrapper-0.5 tag pointing to those epn-options, ribotyper and 16S_sensor commit objects).
 ________________________________________________________________
 ## **Fixing bugs: "hotfix" branches**
