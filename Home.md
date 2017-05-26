@@ -1,9 +1,9 @@
 # **initial checkout**
 
-Ribosensor-wrapper depends on ribotyper-v1, 16S_sensor, and epn-options, all of which are also at github. To clone a Ribosensor-wrapper repository for the first time, and get it set up:
+Ribosensor_wrapper depends on ribotyper-v1, 16S_sensor, and epn-options, all of which are also at github. To clone a Ribosensor_wrapper repository for the first time, and get it set up:
 
 ```bash
-   $ git clone https://github.com/nawrockie/ribosensor-wrapper.git
+   $ git clone https://github.com/nawrockie/ribosensor_wrapper.git
    $ git clone https://github.com/nawrockie/ribotyper-v1.git
    $ git clone https://github.com/aaschaffer/16S_sensor.git
    $ git clone https://github.com/nawrockie/epn-options.git
@@ -36,7 +36,7 @@ You're set up on the stable master branches for both packages. To do any develop
 
 To switch to develop branches:
 ```bash
-   $ cd ribosensor-wrapper
+   $ cd ribosensor_wrapper
    $ git checkout develop
    $ cd ../ribotyper-v1
    $ git checkout develop
@@ -118,7 +118,7 @@ stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
 
-For example, here's the git flow for a ribosensor-wrapper release, depending on
+For example, here's the git flow for a ribosensor_wrapper release, depending on
 ribotyper-v1, 16S_sensor and epn-options. Suppose ribosensor is currently at 0.44, ribotyper-v1 is currently at 0.33, 16S_sensor is currently at 0.22 and epn-options is currently at 0.11. Suppose we decide this release will be ribosensor
 0.5, and it does not depend on any new features in ribotyper-v1, 16S_sensor, or epn-options, so we can use the last stable releases of ribotyper-v1, 16S_sensor, and epn-options as they is (these will be the head of the master ribotyper-v1, 16S_sensor and epn-options git repos, which are what you should be using unless you made changes in those repos). To proceed we first go over ribotyper-v1 and just make a tag: 
 
@@ -144,17 +144,17 @@ Then do the same thing for 16S_sensor and finally epn-options:
 then go over and make a new release from ribosensor's `develop` branch:
 
 ```bash 
-   $ cd ribosensor-wrapper
+   $ cd ribosensor_wrapper
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.5 develop
      # change version numbers to 0.5; also dates, copyrights
-     # version and date in ribosensor-wrapper.pl, version and date in 00README.txt
+     # version and date in ribosensor.pl, version and date in 00README.txt
      # Go through entire 00README.txt: rerun sample runs, update output files
      # that are included in the 00README.txt
    $ git commit -a -m "Version number bumped to 0.5"
      # do and commit any other work needed to test/stabilize ribosensor release.
 ```
-When you're finished merge the ribosensor-wrapper release branch as follows:
+When you're finished merge the ribosensor_wrapper release branch as follows:
 
 ```bash 
    $ git checkout master
@@ -204,11 +204,11 @@ Now, do the same for the 16S_sensor 0.23 release:
 ```
 Next, go over and make the ribosensor_wrapper release as explained above in the example that bundled the stable ribotyper 0.33, 16S_sensor 0.22, and epn-options 0.11:
 ```
-   $ cd ribosensor-wrapper
+   $ cd ribosensor_wrapper
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.5 develop
      # change version numbers to 0.5; also dates, copyrights
-     # version and date in ribosensor-wrapper.pl, version and date in 00README.txt
+     # version and date in ribosensor_wrapper.pl, version and date in 00README.txt
      # Go through entire 00README.txt: rerun sample runs, update output files
      # that are included in the 00README.txt
    $ git commit -a -m "Version number bumped to 0.5"
@@ -250,7 +250,7 @@ Next, ribotyper-v1:
    $ git branch -d release-0.34
    $ git push origin --delete release-0.34
 ```
-And then the same pattern that we did for ribotyper-v1 above for 16S_sensor and finally for ribosensor-wrapper.
+And then the same pattern that we did for ribotyper-v1 above for 16S_sensor and finally for ribosensor_wrapper.
 
 Dependencies always have a tag for their own release (epn-options 0.11), and may have additional tags for packages that depend on them (ribosensor_wrapper 0.5 bundles epn-options 0.11, ribotyper-0.33 and 16S_sensor 0.22? Then there's a ribsensor_wrapper-0.5 tag pointing to those epn-options, ribotyper and 16S_sensor commit objects).
 ________________________________________________________________
@@ -268,7 +268,7 @@ release branch.
    $ cd ribosensor_wrapper
    $ git checkout -b hotfix-0.04 master                 
      # change version numbers to 0.5; also dates, copyrights
-     # version and date in ribosensor-wrapper.pl, version and date in 00README.txt
+     # version and date in ribosensor.pl, version and date in 00README.txt
      # Go through entire 00README.txt: rerun sample runs, update output files
      # that are included in the 00README.txt
    $ git commit -a -m "Version number bumped to 0.04"
