@@ -1,1 +1,2 @@
 - port output file handling from dnaorg to ribotyper and use in ribosensor and ribotyper
+- --skipsearch should not have to partition the sequence file
