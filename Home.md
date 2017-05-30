@@ -271,7 +271,7 @@ release branch.
 ```bash 
    $ cd ribosensor_wrapper
    $ git checkout -b hotfix-0.04 master                 
-     # change version numbers to 0.5; also dates, copyrights
+     # change version numbers to 0.04; also dates, copyrights
      # version and date in ribosensor.pl, version and date in 00README.txt
      # Go through entire 00README.txt: rerun sample runs, update output files
      # that are included in the 00README.txt
